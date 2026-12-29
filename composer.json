@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/starbucks",
+  "description": "PHP client for Crawlora's hosted Starbucks API. Access store locations, national menus, product details, and nutrition.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "starbucks",
+    "starbucks-api",
+    "starbucks-scraper",
+    "starbucks-data",
+    "starbucks-store-locations",
+    "starbucks-national-menus",
+    "starbucks-product-details",
+    "starbucks-nutrition"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Starbucks\\": "php/src/Crawlora/Starbucks/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Starbucks\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=starbucks-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-starbucks",
+    "docs": "https://github.com/Crawlora-org/crawlora-starbucks/blob/main/php/README.md"
+  }
+}

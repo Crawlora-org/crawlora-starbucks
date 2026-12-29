@@ -1,0 +1,335 @@
+{
+  "platform": "starbucks",
+  "operationCount": 5,
+  "operationIds": [
+    "starbucks-menu",
+    "starbucks-nearest-store",
+    "starbucks-nutrition",
+    "starbucks-product",
+    "starbucks-stores"
+  ],
+  "methods": {
+    "menu": "starbucks-menu",
+    "nearest_store": "starbucks-nearest-store",
+    "product": "starbucks-product",
+    "nutrition": "starbucks-nutrition",
+    "stores": "starbucks-stores"
+  },
+  "operations": {
+    "starbucks-menu": {
+      "id": "starbucks-menu",
+      "method": "GET",
+      "path": "/starbucks/menu",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_number",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Starbucks store number to scope availability to, e.g. 101-54",
+          "in": "query",
+          "name": "store_number",
+          "type": "string",
+          "x-example": "101-54"
+        },
+        {
+          "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+          "enum": [
+            "us",
+            "ca"
+          ],
+          "in": "query",
+          "name": "market",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "starbucks-nearest-store": {
+      "id": "starbucks-nearest-store",
+      "method": "GET",
+      "path": "/starbucks/nearest-store",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lng",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 47.6062
+        },
+        {
+          "description": "Longitude",
+          "in": "query",
+          "name": "lng",
+          "required": true,
+          "type": "number",
+          "x-example": -122.3321
+        },
+        {
+          "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+          "enum": [
+            "us",
+            "ca"
+          ],
+          "in": "query",
+          "name": "market",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "starbucks-product": {
+      "id": "starbucks-product",
+      "method": "GET",
+      "path": "/starbucks/product/{product_number}/{form}",
+      "pathParams": [
+        "product_number",
+        "form"
+      ],
+      "queryParams": [
+        {
+          "name": "store_number",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Starbucks numeric product id",
+          "in": "path",
+          "name": "product_number",
+          "required": true,
+          "type": "string",
+          "x-example": "2123774"
+        },
+        {
+          "description": "Product form. One of: hot, iced, single, packaged, whole-bean, via",
+          "enum": [
+            "hot",
+            "iced",
+            "single",
+            "packaged",
+            "whole-bean",
+            "via"
+          ],
+          "in": "path",
+          "name": "form",
+          "required": true,
+          "type": "string",
+          "x-example": "iced"
+        },
+        {
+          "description": "Starbucks store number to scope availability to, e.g. 101-54",
+          "in": "query",
+          "name": "store_number",
+          "type": "string",
+          "x-example": "101-54"
+        },
+        {
+          "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+          "enum": [
+            "us",
+            "ca"
+          ],
+          "in": "query",
+          "name": "market",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "starbucks-nutrition": {
+      "id": "starbucks-nutrition",
+      "method": "POST",
+      "path": "/starbucks/product/{product_number}/{form}/nutrition",
+      "pathParams": [
+        "product_number",
+        "form"
+      ],
+      "queryParams": [],
+      "bodyParam": "request",
+      "bodyRequired": true,
+      "params": [
+        {
+          "description": "Starbucks numeric product id. One of: 406, 407, 408, 413",
+          "in": "path",
+          "name": "product_number",
+          "required": true,
+          "type": "string",
+          "x-example": "406"
+        },
+        {
+          "description": "Product form. Only hot is supported for this endpoint",
+          "enum": [
+            "hot"
+          ],
+          "in": "path",
+          "name": "form",
+          "required": true,
+          "type": "string",
+          "x-example": "hot"
+        },
+        {
+          "description": "The size and the complete modifier build",
+          "in": "body",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/starbucks.NutritionOption"
+          }
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "starbucks-stores": {
+      "id": "starbucks-stores",
+      "method": "GET",
+      "path": "/starbucks/stores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lng",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text city, address, or postal code, geocoded by Starbucks",
+          "in": "query",
+          "name": "place",
+          "type": "string",
+          "x-example": "Seattle, WA"
+        },
+        {
+          "description": "Latitude, requires lng",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 47.6062
+        },
+        {
+          "description": "Longitude, requires lat",
+          "in": "query",
+          "name": "lng",
+          "type": "number",
+          "x-example": -122.3321
+        },
+        {
+          "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+          "enum": [
+            "us",
+            "ca"
+          ],
+          "in": "query",
+          "name": "market",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

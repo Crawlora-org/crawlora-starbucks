@@ -1,0 +1,1149 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.Amenity": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.MenuCategory": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/starbucks.MenuCategory"
+          },
+          "type": "array"
+        },
+        "display_order": {
+          "type": "integer"
+        },
+        "hero_image_url": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/starbucks.MenuProduct"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.MenuProduct": {
+      "properties": {
+        "availability": {
+          "description": "Availability is \"Available\" on the unscoped menu; a store-scoped\nmenu also returns \"NotAvailableHere\" for items that store lacks.",
+          "type": "string"
+        },
+        "default_size": {
+          "type": "string"
+        },
+        "default_size_sku": {
+          "type": "string"
+        },
+        "display_order": {
+          "type": "integer"
+        },
+        "form": {
+          "description": "Form is the normalized, lowercase form slug (\"iced\", \"hot\",\n\"single\", \"packaged\", \"whole-bean\", \"via\") taken from the product's\nown menu URI. It is the second path segment Product requires.",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "menu_uri": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "product_detail_url": {
+          "type": "string"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "product_type": {
+          "description": "ProductType is Starbucks' own coarse classification: \"Beverage\",\n\"Food\", or \"Coffee\".",
+          "type": "string"
+        },
+        "sizes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.MenuResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/starbucks.MenuCategory"
+          },
+          "type": "array"
+        },
+        "category_count": {
+          "description": "CategoryCount counts top-level categories; ProductCount counts\ndistinct products anywhere in the tree.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response's typed fields do not\nmodel, mirroring the upstream payload's own shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "product_count": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_number": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.NearestStoreResponse": {
+      "properties": {
+        "distance_miles": {
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response's typed fields do not\nmodel, mirroring the upstream payload's own shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "found": {
+          "description": "Found is false when Starbucks reports no nearest store for the\npoint at all.",
+          "type": "boolean"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "market": {
+          "type": "string"
+        },
+        "nearest_latitude": {
+          "type": "number"
+        },
+        "nearest_longitude": {
+          "type": "number"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.Nutrition": {
+      "properties": {
+        "calories": {
+          "type": "string"
+        },
+        "calories_from_fat": {
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/definitions/starbucks.NutritionFact"
+          },
+          "type": "array"
+        },
+        "serving_size": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.NutritionFact": {
+      "properties": {
+        "daily_percent_value": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subfacts": {
+          "items": {
+            "$ref": "#/definitions/starbucks.NutritionFact"
+          },
+          "type": "array"
+        },
+        "unit_of_measure": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.NutritionModifier": {
+      "properties": {
+        "quantity": {
+          "description": "Quantity is how many of this modifier. Defaults to 1. For countable\nmodifiers (formCode \"qty\" -- espresso shots, syrup pumps) this is the\ndial that actually moves the numbers.",
+          "example": 3,
+          "type": "integer"
+        },
+        "replaced_sku": {
+          "description": "ReplacedSKU is the default modifier this one substitutes, when the\ncaller is swapping a pick-one slot such as the milk. Leave empty for\na modifier that is not replacing anything.",
+          "type": "string"
+        },
+        "sku": {
+          "description": "SKU is the modifier's sku, from a product size's default_recipe[].sku\nor from an option in the product's options tree (e.g. a different\nmilk).",
+          "example": "55",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.NutritionOption": {
+      "properties": {
+        "form": {
+          "example": "hot",
+          "type": "string"
+        },
+        "market": {
+          "description": "Market selects which country site answers. Defaults to us.",
+          "example": "us",
+          "type": "string"
+        },
+        "modifiers": {
+          "description": "Modifiers is the COMPLETE build, not a delta from the default. Start\nfrom the size's default_recipe (returned by /starbucks/product),\nchange what you want, and send the whole list back. Milk temperature\nand milk foam entries are accepted but not sent to Starbucks (see\nignored_modifiers). A non-default milk needs replaced_sku set to the\nmilk it replaces.",
+          "items": {
+            "$ref": "#/definitions/starbucks.NutritionModifier"
+          },
+          "type": "array"
+        },
+        "product_number": {
+          "description": "ProductNumber and Form identify the product. Only the four\ncombinations in dynamicNutritionProducts are supported upstream.",
+          "example": "406",
+          "type": "string"
+        },
+        "size_sku": {
+          "description": "SizeSKU is the sku of the size being built, from a /starbucks/product\nresult's sizes[].sku.",
+          "example": "93",
+          "type": "string"
+        }
+      },
+      "required": [
+        "modifiers",
+        "size_sku"
+      ],
+      "type": "object"
+    },
+    "starbucks.NutritionResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this response's typed fields do not\nmodel, mirroring the upstream payload's own shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "ignored_modifiers": {
+          "description": "IgnoredModifiers are the preparation-only entries (milk temperature,\nmilk foam) the caller sent that were not passed to Starbucks, which\nrejects them and whose figures they do not change.",
+          "items": {
+            "$ref": "#/definitions/starbucks.NutritionModifier"
+          },
+          "type": "array"
+        },
+        "market": {
+          "type": "string"
+        },
+        "modifiers": {
+          "items": {
+            "$ref": "#/definitions/starbucks.NutritionModifier"
+          },
+          "type": "array"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "size_sku": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/starbucks.NutritionValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.NutritionValue": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "unit_of_measure": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.PickUpOption": {
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.ProductOptionGroup": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.ProductResponse": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response's typed fields do not\nmodel, mirroring the upstream payload's own shape. Nothing the upstream\nsends is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_catalog": {
+          "type": "boolean"
+        },
+        "market": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "description": "Options are the customization choices Starbucks offers for this\nproduct, e.g. milk, syrups, espresso shots.",
+          "items": {
+            "$ref": "#/definitions/starbucks.ProductOptionGroup"
+          },
+          "type": "array"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/definitions/starbucks.ProductSize"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "star_cost": {
+          "type": "integer"
+        },
+        "store_number": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.ProductSize": {
+      "properties": {
+        "default_recipe": {
+          "description": "DefaultRecipe is the size's standard build -- the modifiers a plain\norder of this size already includes. It is exposed because it is the\nrequired input to the nutrition-calculate endpoint: that endpoint\nwants the FULL modifier set, not a delta, so a caller starts from\nthis list, changes what they want, and posts the whole thing back.",
+          "items": {
+            "$ref": "#/definitions/starbucks.RecipeModifier"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "nutrition": {
+          "$ref": "#/definitions/starbucks.Nutrition"
+        },
+        "size_code": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.RecipeModifier": {
+      "properties": {
+        "form_code": {
+          "description": "FormCode describes how the modifier behaves: \"one\" is a\npick-exactly-one slot (the milk), \"qty\" is a countable (espresso\nshots, syrup pumps), \"modifier\"/\"yes-no\" are toggles.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "option_product_number": {
+          "description": "OptionProductNumber identifies the option in the product's own\noptions tree.",
+          "type": "string"
+        },
+        "preparation_only": {
+          "description": "PreparationOnly marks a preparation option (milk foam, milk\ntemperature) that does not change the nutrition. Starbucks'\nnutrition calculator rejects these, so the nutrition endpoint drops\nthem before calling it and lists them in ignored_modifiers; sending\nthe whole default_recipe back stays safe.",
+          "type": "boolean"
+        },
+        "quantity": {
+          "description": "Quantity is the standard build's count for a countable (\"qty\")\nmodifier, e.g. 2 espresso shots in a Grande Caffe Latte. Omitted for\npick-one and toggle slots, which the calculator counts as 1.",
+          "type": "integer"
+        },
+        "sku": {
+          "description": "SKU is the value to send as a nutrition-calculate modifier sku.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.Store": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "amenities": {
+          "description": "Amenities are the store's features, each with Starbucks' own code\nand its human-readable name.",
+          "items": {
+            "$ref": "#/definitions/starbucks.Amenity"
+          },
+          "type": "array"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "distance_miles": {
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this locator entry that the\ntyped fields above do not model, in the upstream's own shape (store\nlevel keys sit under \"store\"). Nothing the upstream sends is dropped.",
+          "type": "object"
+        },
+        "guest_ordering": {
+          "type": "boolean"
+        },
+        "hours_status": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_open_24_hours": {
+          "type": "boolean"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "mobile_ordering_availability": {
+          "description": "MobileOrderingAvailability is the upstream's own enum-ish state for\nMobile Order & Pay at this store, e.g. \"READY\" / \"NOT_READY\". It is\na live readiness state, not a static capability -- a store that\nsupports mobile ordering still reports NOT_READY while closed. Use\nthe \"XO\" amenity code for the static capability.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "open": {
+          "type": "boolean"
+        },
+        "open_status": {
+          "type": "string"
+        },
+        "ownership_type_code": {
+          "description": "OwnershipTypeCode distinguishes company-operated (\"CO\") from\nlicensed stores, which is why an airport or grocery-store kiosk\nbehaves differently from a standalone café.",
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "pick_up_options": {
+          "description": "PickUpOptions are the fulfillment modes the store supports, each\nwith its own live availability flag.",
+          "items": {
+            "$ref": "#/definitions/starbucks.PickUpOption"
+          },
+          "type": "array"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "schedule": {
+          "description": "Schedule is the store's weekly opening hours, Sunday-first as the\nupstream returns them.",
+          "items": {
+            "$ref": "#/definitions/starbucks.StoreDay"
+          },
+          "type": "array"
+        },
+        "state": {
+          "type": "string"
+        },
+        "store_number": {
+          "description": "StoreNumber is Starbucks' own public store identifier, e.g.\n\"101-54\". ID is the locator's separate internal numeric id.",
+          "type": "string"
+        },
+        "time_zone": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.StoreDay": {
+      "properties": {
+        "day_of_week": {
+          "type": "string"
+        },
+        "holiday": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "string"
+        },
+        "open": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.StoreResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "market": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "place_not_found": {
+          "description": "PlaceNotFound is true when Starbucks could not geocode Place at all.\nThe upstream signals this with a distinct object shape rather than an\nempty list, so a genuine no-results answer stays distinguishable from\nparser drift.",
+          "type": "boolean"
+        },
+        "result_capped": {
+          "description": "ResultCapped is true when the upstream returned its hard 50-result\nceiling, meaning more stores may exist near this point that the\nupstream will not return under any pagination parameter.",
+          "type": "boolean"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stores": {
+          "items": {
+            "$ref": "#/definitions/starbucks.Store"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.menuResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/starbucks.MenuResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.nearestStoreResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/starbucks.NearestStoreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.nutritionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/starbucks.NutritionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/starbucks.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "starbucks.storesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/starbucks.StoreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/starbucks/menu": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Starbucks' full menu as a category tree: top-level categories, their child categories, and every product with its product number, form, product type, sizes, default size, availability, and image. Pair a product's product_number and form with /starbucks/product to fetch full detail including nutrition. store_number optionally scopes the menu to one store, using a store number from /starbucks/stores; a store-scoped menu marks items that store does not carry with availability NotAvailableHere, while the unscoped menu reports everything as Available. market selects which country catalog to return, one of us or ca, defaulting to us; the two differ substantially (roughly 282 US products vs 253 CA, with exclusives on both sides). Only these two markets are available.",
+        "operationId": "starbucks-menu",
+        "parameters": [
+          {
+            "description": "Starbucks store number to scope availability to, e.g. 101-54",
+            "in": "query",
+            "name": "store_number",
+            "type": "string",
+            "x-example": "101-54"
+          },
+          {
+            "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/starbucks.menuResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the full Starbucks menu",
+        "tags": [
+          "starbucks"
+        ]
+      }
+    },
+    "/starbucks/nearest-store": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the coordinates and distance of the single closest Starbucks store to a point. Both lat and lng are required. This endpoint returns coordinates only, not store details: it is what Starbucks' own store locator uses to centre its map. Use /starbucks/stores for full store records. A point with no nearby store returns a well-formed result with found set to false rather than an error. market selects which Starbucks country site answers, one of us or ca, defaulting to us.",
+        "operationId": "starbucks-nearest-store",
+        "parameters": [
+          {
+            "description": "Latitude",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 47.6062
+          },
+          {
+            "description": "Longitude",
+            "in": "query",
+            "name": "lng",
+            "required": true,
+            "type": "number",
+            "x-example": -122.3321
+          },
+          {
+            "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/starbucks.nearestStoreResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Locate the closest Starbucks to a coordinate",
+        "tags": [
+          "starbucks"
+        ]
+      }
+    },
+    "/starbucks/product/{product_number}/{form}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Starbucks product's full detail: name, description, product type, image, Rewards star cost, customization options, and every size with its own nutrition panel (serving size, calories, calories from fat, and per-fact values for total fat with saturated and trans fat subfacts, cholesterol, sodium, total carbohydrates, protein, and caffeine). product_number is the numeric id from a /starbucks/menu result or a product page URL. form is that product's form; allowed values are hot, iced, single, packaged, whole-bean, and via. store_number optionally scopes availability to one store. Starbucks does not expose dollar pricing on this surface, so no price is returned; star_cost is the Rewards star cost. market selects which country catalog to resolve against, one of us or ca, defaulting to us. Each size also carries its default_recipe, the standard build (each entry's sku is the option Starbucks flags as default, quantity is the count for countable modifiers such as espresso shots, and preparation_only marks milk temperature and foam), which is the required starting point for the /starbucks/product/{product_number}/{form}/nutrition endpoint. An unknown product number, or a form that product is not sold in, returns not found.",
+        "operationId": "starbucks-product",
+        "parameters": [
+          {
+            "description": "Starbucks numeric product id",
+            "in": "path",
+            "name": "product_number",
+            "required": true,
+            "type": "string",
+            "x-example": "2123774"
+          },
+          {
+            "description": "Product form. One of: hot, iced, single, packaged, whole-bean, via",
+            "enum": [
+              "hot",
+              "iced",
+              "single",
+              "packaged",
+              "whole-bean",
+              "via"
+            ],
+            "in": "path",
+            "name": "form",
+            "required": true,
+            "type": "string",
+            "x-example": "iced"
+          },
+          {
+            "description": "Starbucks store number to scope availability to, e.g. 101-54",
+            "in": "query",
+            "name": "store_number",
+            "type": "string",
+            "x-example": "101-54"
+          },
+          {
+            "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/starbucks.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Starbucks product with nutrition",
+        "tags": [
+          "starbucks"
+        ]
+      }
+    },
+    "/starbucks/product/{product_number}/{form}/nutrition": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Recalculates calories, fat, sugars, and protein for a customized build of a Starbucks beverage: swap the milk, change the number of espresso shots or syrup pumps, and get the real figures for that exact drink rather than the standard recipe. Starbucks only offers this for four hot espresso beverages; product_number and form must be one of 406/hot (Caffe Americano), 407/hot (Caffe Latte), 408/hot (Caffe Mocha), or 413/hot (Caramel Macchiato). Any other product returns an invalid-parameter error naming the four that work. size_sku comes from a /starbucks/product result's sizes[].sku. modifiers is the COMPLETE build, not a change-set: start from that size's default_recipe, adjust what you want, and send the whole list back; an empty list is rejected. Each modifier needs a sku, an optional quantity (defaults to 1, and is the dial that matters for countable modifiers like espresso shots), and an optional replaced_sku when substituting a pick-one slot such as the milk. Milk temperature and milk foam entries (preparation_only in default_recipe) are accepted but not sent, because Starbucks' calculator rejects them and they do not change the figures; they come back in ignored_modifiers. A non-default milk needs replaced_sku set to the milk it replaces (e.g. 109841 for 2% Milk). Starbucks' calculator also rejects most sauces, drizzles, toppings, cold foams and powders, including the Mocha Sauce and Caramel Drizzle in the 408 and 413 default recipes; those builds return an invalid-parameter error naming the rejection rather than a 503. This returns Starbucks' own four-value dynamic-nutrition panel, which is smaller than the full per-size panel /starbucks/product returns for the standard build.",
+        "operationId": "starbucks-nutrition",
+        "parameters": [
+          {
+            "description": "Starbucks numeric product id. One of: 406, 407, 408, 413",
+            "in": "path",
+            "name": "product_number",
+            "required": true,
+            "type": "string",
+            "x-example": "406"
+          },
+          {
+            "description": "Product form. Only hot is supported for this endpoint",
+            "enum": [
+              "hot"
+            ],
+            "in": "path",
+            "name": "form",
+            "required": true,
+            "type": "string",
+            "x-example": "hot"
+          },
+          {
+            "description": "The size and the complete modifier build",
+            "in": "body",
+            "name": "request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/starbucks.NutritionOption"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/starbucks.nutritionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Recalculate nutrition for a customized Starbucks drink",
+        "tags": [
+          "starbucks"
+        ]
+      }
+    },
+    "/starbucks/stores": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Starbucks store locations near a point: store number, name, phone, full address, coordinates, weekly opening hours, amenities, and pick-up options. Either place, or both lat and lng, is required. place is free-text (city, address, or postal code) and is geocoded by Starbucks itself, so it works worldwide. market selects which Starbucks country site answers, one of us or ca, defaulting to us; this is not cosmetic even for stores, because the same store reports different operational data depending on the host. There is no filter parameter: Starbucks' own API accepts a features amenity filter but silently ignores it, so it is deliberately not offered here; filter on each store's returned amenities instead. A place Starbucks cannot resolve returns a well-formed empty result with place_not_found set to true rather than an error. The upstream returns at most 50 stores per request and supports no pagination; result_capped is true when that ceiling was reached. Store discovery works worldwide, but hours, amenities, and phone numbers are populated per market and may be absent outside the US and UK.",
+        "operationId": "starbucks-stores",
+        "parameters": [
+          {
+            "description": "Free-text city, address, or postal code, geocoded by Starbucks",
+            "in": "query",
+            "name": "place",
+            "type": "string",
+            "x-example": "Seattle, WA"
+          },
+          {
+            "description": "Latitude, requires lng",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 47.6062
+          },
+          {
+            "description": "Longitude, requires lat",
+            "in": "query",
+            "name": "lng",
+            "type": "number",
+            "x-example": -122.3321
+          },
+          {
+            "description": "Starbucks country site to read. One of: us, ca. Defaults to us",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "in": "query",
+            "name": "market",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/starbucks.storesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find nearby Starbucks stores worldwide",
+        "tags": [
+          "starbucks"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "starbucks"
+    }
+  ]
+}
